@@ -33,7 +33,7 @@
 
 // ------------- CODE -------------
 #include <iostream>
-
+#include <string>
 using namespace std;
 
 // Function prototypes (if any)
@@ -42,7 +42,42 @@ using namespace std;
 // Main function
 // https://en.cppreference.com/w/cpp/language/main_function.html
 int main(int argc, char* argv[]) {
-  cout << "Hello, World!" << endl;
+  string phrase1;
+  string phrase2;
+  size_t position1;
+  size_t position2;
+
+  cout << " Welcome to the Phrases and Subphrases program!" << endl;
+
+  cout << "Enter phrase 1: ";
+  getline (cin, phrase1);
+  cout << "You entered: " << phrase1 << endl;
+
+  cout << "Enter phrase 2: ";
+  getline(cin, phrase2);
+  cout << "You entered: " << phrase2 << endl;
+
+  position1 = phrase2.find(phrase1);
+  position2 = phrase1.find(phrase2);
+
+  if (phrase1 == phrase2) {
+    cout << "Both phrases match." << endl;
+  }
+  else if (position1 != string::npos) {
+    cout << phrase1 << " is found in " << phrase2 << endl;
+  }
+  else if (position2 != string::npos){
+    cout << phrase2 << " is found in " << phrase1 << endl;
+    cout << phrase1.substr(position2) << endl;
+  }
+  else {
+    cout << "No match." << endl;
+  }
+
+  cout << "Thank you for using my program!" << endl;
+  
+
+
   return 0;
 }
 
